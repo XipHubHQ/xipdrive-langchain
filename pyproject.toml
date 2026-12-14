@@ -1,0 +1,59 @@
+[project]
+name = "langchain-xipdrive"
+version = "0.1.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.23.1,<0.29.0",
+    "langchain-core>=1,<2",
+    "xipdrive-sdk>=0.1,<0.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/XipHubHQ/xipdrive-langchain"
+Source = "https://github.com/XipHubHQ/xipdrive-langchain"
+"Bug Tracker" = "https://xipdrive.com/contact/"
+
+[dependency-groups]
+dev = [
+    "langchain>=1,<2",
+    "langchain-tests",
+    "mypy",
+    "pytest",
+    "ruff",
+]
+
+# Only what was published at least a day before this date resolves.
+[tool.uv]
+exclude-newer = "2026-12-13T17:00:00Z"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "langchain_xipdrive"
+module-root = ""
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["F", "I", "UP"]
+
+# The example is a reader's own script, to which the package is one more installed.
+[tool.ruff.lint.isort]
+known-third-party = ["langchain_xipdrive"]
+
+[tool.mypy]
+strict = true
+files = ["langchain_xipdrive", "tests", "examples"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The specs read the package from this checkout: uv sync --no-install-project installs it nowhere.
+pythonpath = ["."]
+# No spec reaches a network.
+addopts = "--disable-socket --allow-unix-socket"
