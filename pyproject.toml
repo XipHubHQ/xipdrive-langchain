@@ -25,7 +25,7 @@ dev = [
     "ruff",
 ]
 
-# Only what was published at least a day before this date resolves.
+# Only what was published before this date resolves: a day before the lock was made.
 [tool.uv]
 exclude-newer = "2026-12-13T17:00:00Z"
 
