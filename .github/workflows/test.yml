@@ -1,0 +1,32 @@
+# The package's gate and specs, run on each push to main and on each pull request, and nothing else:
+# scripts/gates.sh, ruff, mypy and the build, all offline; then the specs. It installs from uv.lock, holds no secret and no
+# environment, and publishes nothing. Each action is pinned by its commit, its version beside it.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: "0.13.10"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Make the environment uv.lock pins
+        run: uv sync --locked --no-install-project --no-build
+      - name: Run the gate
+        run: sh scripts/gates.sh
+      - name: Run the specs
+        run: uv run --no-sync pytest
