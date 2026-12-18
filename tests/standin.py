@@ -21,6 +21,7 @@ PAGE = json.dumps(
                 "created_at": "2026-12-14T10:00:00Z",
                 "size_bytes": 6,
                 "media_type": "text/markdown",
+                "doc_type": None,
                 "scan": "clean",
             }
         ],
