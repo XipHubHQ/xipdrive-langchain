@@ -11,6 +11,9 @@ resolution-markers = [
 [options]
 exclude-newer = "2026-12-13T17:00:00Z"
 
+[options.exclude-newer-package]
+xipdrive-sdk = "2026-12-18T21:41:00Z"
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -490,7 +493,7 @@ dev = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.23.1,<0.29.0" },
     { name = "langchain-core", specifier = ">=1,<2" },
-    { name = "xipdrive-sdk", specifier = ">=0.1,<0.2" },
+    { name = "xipdrive-sdk", specifier = ">=0.2,<0.3" },
 ]
 
 [package.metadata.requires-dev]
@@ -1906,15 +1909,15 @@ wheels = [
 
 [[package]]
 name = "xipdrive-sdk"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/d5/e3bbabd28bba5108e95dae4ec1f5fe3ad09fc771020b122170fd02f8a0eb/xipdrive_sdk-0.1.0.tar.gz", hash = "sha256:ed438a055f806a455378de63c0ea9b668487639e83b937510bc67771404e7b18", size = 24344, upload-time = "2026-12-13T06:11:11.963Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/5a/b8234adfbd119e3c7d47fdad9fac7fd8faedfb0e3cedfb9000fe027c4bf3/xipdrive_sdk-0.2.0.tar.gz", hash = "sha256:7eb0af6d04538074de262bff210853960caaddd0651581177deab38d401b4cac", size = 38816, upload-time = "2026-12-18T21:40:25.133Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/51/45976566e33089d2bfc9edc461c921a4ab3b0ffa34f24ec5798f180effbb/xipdrive_sdk-0.1.0-py3-none-any.whl", hash = "sha256:f8b151b23f8cf5afb2af553b3d974686f926bacd4d201bf797883adb2845cf0f", size = 58717, upload-time = "2026-12-13T06:11:10.938Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/ce/25f69a7d7e79c77aab995f3f4ba6596caa1fee64d1f2da27801e0925f50f/xipdrive_sdk-0.2.0-py3-none-any.whl", hash = "sha256:6e6213580f20827e3b6fcab5a7603ff5e68bfc5ced34cdc5e4291a01edb7602b", size = 101529, upload-time = "2026-12-18T21:40:23.924Z" },
 ]
 
 [[package]]

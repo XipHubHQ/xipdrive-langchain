@@ -8,7 +8,7 @@ from langchain_core.tools import BaseTool, ToolException
 from pydantic import BaseModel, Field
 from xipdrive_sdk import XipDrive
 from xipdrive_sdk.api.files import get_file_content, list_folder_items, list_space_items
-from xipdrive_sdk.errors import UnexpectedStatus
+from xipdrive_sdk.errors import UnexpectedStatus, UnreadableAnswer
 from xipdrive_sdk.types import UNSET, Response
 
 Answered = TypeVar("Answered")
@@ -55,7 +55,8 @@ class _XipDriveTool(BaseTool):
             response = call()
         except UnexpectedStatus as stopped:
             raise ToolException(f"XipDrive answered {stopped.status_code}.") from None
-        except httpx.HTTPError:
+        except (UnreadableAnswer, httpx.HTTPError):
+            # An answer the SDK cannot read is told as one that never came.
             raise ToolException(_UNREACHED) from None
         if response.status_code != expected:
             # A refusal is the API's error object, as the API wrote it.

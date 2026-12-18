@@ -155,6 +155,7 @@ def unreached(request: httpx.Request) -> Reply:
     [
         (in_order(Reply(502, b"bad gateway", "text/html")), "XipDrive answered 502."),
         (unreached, "XipDrive could not be reached."),
+        (in_order(Reply(409, b"<html/>", "text/html")), "XipDrive could not be reached."),
         (signed_then(Reply(403, b"<Error/>", "application/xml")), "XipDrive answered 403."),
     ],
 )

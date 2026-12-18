@@ -8,7 +8,7 @@ requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.23.1,<0.29.0",
     "langchain-core>=1,<2",
-    "xipdrive-sdk>=0.1,<0.2",
+    "xipdrive-sdk>=0.2,<0.3",
 ]
 
 [project.urls]
@@ -25,9 +25,11 @@ dev = [
     "ruff",
 ]
 
-# Only what was published before this date resolves: a day before the lock was made.
+# Only what was published before this date resolves: a day before the lock was made. The SDK's own 0.2.0,
+# uploaded on 2026-12-18 at 21:40Z, is the one release let through after it.
 [tool.uv]
 exclude-newer = "2026-12-13T17:00:00Z"
+exclude-newer-package = { xipdrive-sdk = "2026-12-18T21:41:00Z" }
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
